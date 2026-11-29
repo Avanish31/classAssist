@@ -123,4 +123,4 @@ Ensure the build passes (`npm run build` exits with code 0) before deploying.
 
 ## License
 
-MIT
+
