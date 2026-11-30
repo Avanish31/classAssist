@@ -16,6 +16,7 @@ export function createSessionToken(user) {
       id: user.id,
       name: user.name,
       email: user.email,
+      role: user.role || 'student',
       exp: Date.now() + SESSION_MAX_AGE_SECONDS * 1000,
     })
   ).toString('base64url');
@@ -50,7 +51,7 @@ export function verifySessionToken(token) {
   try {
     const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
     if (!data.exp || Date.now() > data.exp) return null;
-    return { id: data.id, name: data.name, email: data.email };
+    return { id: data.id, name: data.name, email: data.email, role: data.role || 'student' };
   } catch {
     return null;
   }

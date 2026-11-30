@@ -79,8 +79,8 @@ function classifyHandLandmarks(kp) {
   const palmSize = distance(wrist, middleMcp) || 1;
 
   const isFingerExtended = (tip, pip, mcp) =>
-    distance(wrist, tip) > distance(wrist, pip) * 1.12 &&
-    distance(wrist, tip) > distance(wrist, mcp) * 1.25;
+    distance(wrist, tip) > distance(wrist, pip) * 1.05 &&
+    distance(wrist, tip) > distance(wrist, mcp) * 1.15;
 
   const indexOpen = isFingerExtended(indexTip, indexPip, indexMcp);
   const middleOpen = isFingerExtended(middleTip, middlePip, middleMcp);
@@ -88,14 +88,14 @@ function classifyHandLandmarks(kp) {
   const pinkyOpen = isFingerExtended(pinkyTip, pinkyPip, pinkyMcp);
 
   const thumbOut =
-    distance(thumbTip, pinkyMcp) > distance(thumbIp, pinkyMcp) * 1.1 &&
-    distance(thumbTip, indexMcp) > palmSize * 0.42;
+    distance(thumbTip, pinkyMcp) > distance(thumbIp, pinkyMcp) * 1.05 &&
+    distance(thumbTip, indexMcp) > palmSize * 0.35;
 
-  const thumbIndexPinch = distance(thumbTip, indexTip) < palmSize * 0.35;
+  const thumbIndexPinch = distance(thumbTip, indexTip) < palmSize * 0.48;
   const thumbPointingUp =
-    thumbTip.y < thumbIp.y - palmSize * 0.12 &&
-    thumbTip.y < wrist.y - palmSize * 0.35 &&
-    distance(thumbTip, indexMcp) > palmSize * 0.45;
+    thumbTip.y < thumbIp.y - palmSize * 0.08 &&
+    thumbTip.y < wrist.y - palmSize * 0.25 &&
+    distance(thumbTip, indexMcp) > palmSize * 0.35;
 
   // 1. OK / "I understand"
   if (thumbIndexPinch && middleOpen && ringOpen && pinkyOpen) {

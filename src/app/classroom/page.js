@@ -112,25 +112,25 @@ export default function ClassroomPage() {
   // ─── render ───────────────────────────────────────────────────────────────
   if (authLoading || !user) {
     return (
-      <div className="flex flex-col min-h-screen bg-slate-50">
+      <div className="flex flex-col min-h-screen bg-[#FAF9FC]">
         <Navbar />
         <main className="flex-1 flex items-center justify-center">
-          <p className="text-sm text-slate-500">Checking session…</p>
+          <p className="text-sm text-[#534861]">Checking session…</p>
         </main>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
+    <div className="flex flex-col min-h-screen bg-[#FAF9FC] text-[#241A37]">
       <Navbar />
 
       {/* Page header */}
-      <div className="bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="bg-[#FFFFFF] border-b border-[#E1DBE9]">
+        <div className="max-w-[1184px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-slate-900">Classroom Dashboard</h1>
-            <p className="text-sm text-slate-500 mt-0.5">
+            <h1 className="font-display text-2xl font-semibold text-[#241A37]">Classroom Dashboard</h1>
+            <p className="text-sm text-[#534861] mt-0.5">
               Real-time speech captions &amp; sign-language gesture recognition
             </p>
           </div>
@@ -141,9 +141,9 @@ export default function ClassroomPage() {
             <StatusBadge active={isCameraOn}  label={isCameraOn  ? 'Camera Active' : 'Camera Off'} />
             <button
               onClick={handleClear}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border border-slate-200 text-slate-500 hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-all"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 min-h-[38px] rounded-[10px] border border-[#E1DBE9] text-[#534861] hover:text-red-700 hover:border-red-200 hover:bg-red-50 transition-colors"
             >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
               Clear All
@@ -153,7 +153,7 @@ export default function ClassroomPage() {
       </div>
 
       {/* Main content */}
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+      <main className="flex-1 max-w-[1184px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
         {/* Error banners */}
         <div className="space-y-3 mb-6">
           <ErrorBanner message={activeSpeechError} onDismiss={() => setSpeechError(null)} />
@@ -169,22 +169,22 @@ export default function ClassroomPage() {
         <div className="grid lg:grid-cols-2 gap-6">
 
           {/* ── LEFT COLUMN ── Speech Captions ─────────────────────────── */}
-          <section className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col gap-5">
+          <section className="bg-[#FFFFFF] rounded-xl shadow-sm border border-[#E1DBE9] p-6 flex flex-col gap-5">
             {/* Section header */}
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
-                  <svg className="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-lg bg-[#EDE5FF] flex items-center justify-center">
+                  <svg className="w-4 h-4 text-[#231334]" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round"
                       d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
                   </svg>
                 </div>
-                <h2 className="font-semibold text-slate-900">Speech Captions</h2>
+                <h2 className="font-semibold text-[#241A37]">Speech Captions</h2>
               </div>
               {(finalCaption || interimCaption) && (
                 <button
                   onClick={() => { setFinalCaption(''); setInterimCaption(''); }}
-                  className="text-xs text-slate-400 hover:text-red-500 transition-colors"
+                  className="text-xs text-[#534861] hover:text-red-600 transition-colors"
                   aria-label="Clear speech captions"
                 >
                   Clear
@@ -208,11 +208,11 @@ export default function ClassroomPage() {
               <button
                 onClick={toggleMic}
                 disabled={!speechSupported}
-                className={`flex items-center gap-2 font-semibold px-5 py-3 rounded-xl transition-all shadow-sm text-sm
+                className={`flex items-center gap-2 font-semibold px-5 min-h-[44px] rounded-[10px] transition-colors text-sm
                   ${isListening
-                    ? 'bg-red-500 hover:bg-red-600 text-white shadow-red-200'
+                    ? 'bg-red-600 hover:bg-red-700 text-white'
                     : speechSupported
-                      ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-blue-200'
+                      ? 'bg-[#231334] hover:bg-[#341f4c] text-white'
                       : 'bg-slate-200 text-slate-400 cursor-not-allowed'
                   }`}
                 aria-label={isListening ? 'Stop microphone' : 'Start microphone'}
@@ -252,24 +252,24 @@ export default function ClassroomPage() {
           </section>
 
           {/* ── RIGHT COLUMN ── Sign Recognition ───────────────────────── */}
-          <section className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col gap-5">
+          <section className="bg-[#FFFFFF] rounded-xl shadow-sm border border-[#E1DBE9] p-6 flex flex-col gap-5">
             {/* Section header */}
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center">
-                  <svg className="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-lg bg-[#EDE5FF] flex items-center justify-center">
+                  <svg className="w-4 h-4 text-[#231334]" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round"
                       d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
                     <path strokeLinecap="round" strokeLinejoin="round"
                       d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
                   </svg>
                 </div>
-                <h2 className="font-semibold text-slate-900">Sign Recognition</h2>
+                <h2 className="font-semibold text-[#241A37]">Sign Recognition</h2>
               </div>
               {gestures.length > 0 && (
                 <button
                   onClick={() => setGestures([])}
-                  className="text-xs text-slate-400 hover:text-red-500 transition-colors"
+                  className="text-xs text-[#534861] hover:text-red-600 transition-colors"
                   aria-label="Clear gesture log"
                 >
                   Clear
@@ -285,12 +285,12 @@ export default function ClassroomPage() {
               <button
                 onClick={toggleCamera}
                 disabled={camLoading}
-                className={`flex items-center gap-2 font-semibold px-5 py-3 rounded-xl transition-all shadow-sm text-sm
+                className={`flex items-center gap-2 font-semibold px-5 min-h-[44px] rounded-[10px] transition-colors text-sm
                   ${isCameraOn
-                    ? 'bg-red-500 hover:bg-red-600 text-white shadow-red-200'
+                    ? 'bg-red-600 hover:bg-red-700 text-white'
                     : camLoading
                       ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                      : 'bg-purple-600 hover:bg-purple-700 text-white shadow-purple-200'
+                      : 'bg-[#231334] hover:bg-[#341f4c] text-white'
                   }`}
                 aria-label={isCameraOn ? 'Stop camera' : 'Start camera'}
               >
@@ -339,20 +339,20 @@ export default function ClassroomPage() {
             </div>
 
             {/* Supported gestures info */}
-            <div className="bg-blue-50 border border-blue-100 rounded-lg px-3 py-2.5 text-xs text-blue-800 leading-relaxed">
-              <p className="font-semibold mb-1">Supported gestures (TensorFlow.js Hand-Pose):</p>
+            <div className="bg-[#FAF9FC] border border-[#E1DBE9] rounded-lg px-3.5 py-3 text-xs text-[#241A37] leading-relaxed">
+              <p className="font-semibold mb-1.5">Supported gestures (TensorFlow.js Hand-Pose):</p>
               <div className="flex flex-wrap gap-1.5">
                 {SUPPORTED_GESTURES.map((g) => (
                   <span
                     key={g.label}
                     title={g.hint}
-                    className="bg-white border border-blue-200 text-blue-700 px-2 py-0.5 rounded-md font-medium"
+                    className="bg-[#FFFFFF] border border-[#E1DBE9] text-[#231334] px-2 py-0.5 rounded-md font-medium"
                   >
                     {g.label}
                   </span>
                 ))}
               </div>
-              <p className="text-blue-600 mt-1.5">
+              <p className="text-[#534861] mt-1.5">
                 Supports this limited set of classroom gestures, not full sign-language translation.
               </p>
             </div>
@@ -361,17 +361,17 @@ export default function ClassroomPage() {
 
         {/* Combined summary strip (shown when both are active) */}
         {(isListening || isCameraOn) && (
-          <div className="mt-6 bg-blue-600 text-white rounded-2xl px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="mt-6 bg-[#231334] text-white rounded-xl px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <div className="w-9 h-9 rounded-lg bg-[#FFDA8D] text-[#231334] flex items-center justify-center">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round"
                     d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
               <div>
                 <p className="font-semibold text-sm">Session Active</p>
-                <p className="text-blue-200 text-xs">
+                <p className="text-[#E1DBE9] text-xs">
                   {isListening && isCameraOn
                     ? 'Microphone & camera are running'
                     : isListening
@@ -386,7 +386,7 @@ export default function ClassroomPage() {
                 if (isCameraOn)   stopCamera();
                 handleClear();
               }}
-              className="text-sm font-semibold bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition-colors"
+              className="text-sm font-semibold bg-[#FFDA8D] hover:bg-[#f5ca6e] text-[#231334] px-4 min-h-[40px] rounded-[10px] transition-colors"
             >
               End Session
             </button>
@@ -395,7 +395,7 @@ export default function ClassroomPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-slate-500 py-5 px-4 text-center text-xs mt-auto">
+      <footer className="bg-[#231334] text-[#E1DBE9] py-5 px-4 text-center text-xs mt-auto">
         ClassAssist · Speech captions powered by Web Speech API · Sign recognition powered by TensorFlow.js Hand-Pose
       </footer>
     </div>

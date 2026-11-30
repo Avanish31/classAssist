@@ -2,15 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+:root {
+  --ca-plum: #231334;
+  --ca-plum-hover: #341f4c;
+  --ca-gold: #FFDA8D;
+  --ca-gold-hover: #f5ca6e;
+  --ca-lavender: #EDE5FF;
+  --ca-bg: #FAF9FC;
+  --ca-surface: #FFFFFF;
+  --ca-ink: #241A37;
+  --ca-muted: #534861;
+  --ca-border: #E1DBE9;
+}
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  @apply bg-slate-50 text-slate-900;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background-color: var(--ca-bg);
+  color: var(--ca-ink);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.font-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* Visible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid #231334;
+  outline-offset: 2px;
 }
 
 /* Custom scrollbar for caption areas */
@@ -18,13 +42,15 @@ body {
   width: 6px;
 }
 .caption-scroll::-webkit-scrollbar-track {
-  @apply bg-slate-100 rounded-full;
+  background: #FAF9FC;
+  border-radius: 9999px;
 }
 .caption-scroll::-webkit-scrollbar-thumb {
-  @apply bg-blue-300 rounded-full;
+  background: #D3C9E3;
+  border-radius: 9999px;
 }
 .caption-scroll::-webkit-scrollbar-thumb:hover {
-  @apply bg-blue-500;
+  background: #534861;
 }
 
 /* Animated dot pulse for recording */
@@ -45,5 +71,16 @@ body {
   content: '|';
   margin-left: 2px;
   animation: blink 1s step-end infinite;
-  @apply text-blue-500;
+  color: #231334;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

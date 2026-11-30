@@ -17,27 +17,20 @@ export function AuthProvider({ children }) {
           const data = await res.json();
           if (active) setUser(data.user || null);
         }
-      } catch {
-        // Ignore initial session check errors
-      } finally {
-        if (active) setIsLoading(false);
-      }
+      } catch {}
+      finally { if (active) setIsLoading(false); }
     })();
-    return () => {
-      active = false;
-    };
+    return () => { active = false; };
   }, []);
 
-  const signup = useCallback(async ({ name, email, password }) => {
+  const signup = useCallback(async ({ name, email, password, role }) => {
     const res = await fetch('/api/auth/signup', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password }),
+      body: JSON.stringify({ name, email, password, role }),
     });
     const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error || 'Failed to create account.');
-    }
+    if (!res.ok) throw new Error(data.error || 'Failed to create account.');
     setUser(data.user);
     return data.user;
   }, []);
@@ -49,9 +42,7 @@ export function AuthProvider({ children }) {
       body: JSON.stringify({ email, password }),
     });
     const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error || 'Failed to log in.');
-    }
+    if (!res.ok) throw new Error(data.error || 'Failed to log in.');
     setUser(data.user);
     return data.user;
   }, []);
@@ -70,8 +61,6 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
+  if (!ctx) throw new Error('useAuth must be used within an AuthProvider');
   return ctx;
 }
